@@ -8,6 +8,7 @@
       <nav aria-label="首页导航">
         <a href="#features">功能</a>
         <a href="#workflow">使用流程</a>
+        <a href="#faq">常见问题</a>
         <a href="#privacy">隐私安全</a>
         <a href="#source">免费使用</a>
       </nav>
@@ -23,9 +24,9 @@
       <div class="hero-glow glow-two"></div>
       <div class="hero-copy">
         <p class="landing-kicker"><i></i> 免费使用 · 代码公开 · 本地优先</p>
-        <h1>把海投交给助手<br /><em>把选择留给自己</em></h1>
+        <h1>AI 求职助手：先匹配合适职位<br /><em>再按计划自动投递</em></h1>
         <p class="hero-description">
-          自动采集职位、理解简历、分析匹配度并准备沟通内容。
+          自动采集 BOSS 职位，分析简历与 JD 匹配度并生成个性化问候语。
           真正投递前由你确认，少做重复操作，把时间留给更值得的机会。
         </p>
         <div class="hero-actions">
@@ -37,8 +38,8 @@
           <a class="workflow-link" href="#workflow">使用流程 ↓</a>
         </div>
         <div class="hero-promises">
-          <span><b>✓</b> 数据本地保存</span>
-          <span><b>✓</b> 投递前人工确认</span>
+          <span><b>✓</b> 支持自行部署</span>
+          <span><b>✓</b> 按授权计划投递</span>
           <span><b>✓</b> 每个账号独立隔离</span>
         </div>
       </div>
@@ -194,6 +195,46 @@
       </div>
     </section>
 
+    <section id="guide" class="landing-section guide-section">
+      <div class="section-heading">
+        <p class="landing-kicker"><i></i> 使用指南</p>
+        <h2>让职位匹配先有依据</h2>
+        <p>JSA 求职助手将职位要求与你确认过的个人资料一起分析，帮助你准备更贴合岗位的沟通内容。</p>
+      </div>
+      <ol class="guide-steps">
+        <li><h3>准备个人资料</h3><p>导入简历，核对识别出的技能、工作经历与学历，再补充能够支撑岗位要求的项目经历。模型生成的内容需要你确认，避免将错误信息用于求职。</p></li>
+        <li><h3>设置筛选条件与投递计划</h3><p>按城市、薪资、经验、学历和公司规模筛选职位，分别设置目标成功投递数与最大扫描数。先核对方案，再选择适合自己的确认方式。</p></li>
+        <li><h3>逐岗分析并跟踪结果</h3><p>采集岗位 JD 和公司信息，检查硬性条件与经历匹配度，为符合条件的职位准备问候语。通过记录查看跳过原因、发送状态和计划进度。</p></li>
+      </ol>
+    </section>
+
+    <section class="landing-section topic-section" aria-labelledby="topic-heading">
+      <div class="section-heading">
+        <p class="landing-kicker"><i></i> 深入了解</p>
+        <h2 id="topic-heading">按你的问题查看功能与使用方法</h2>
+        <p>从自动投递、职位匹配到自行部署，每个主题都有独立说明。</p>
+      </div>
+      <div class="topic-grid">
+        <RouterLink v-for="topic in topics" :key="topic.path" :to="topic.path">
+          <small>{{ topic.eyebrow }}</small>
+          <h3>{{ topic.title }}</h3>
+          <p>{{ topic.description }}</p>
+          <span>查看完整说明 →</span>
+        </RouterLink>
+      </div>
+    </section>
+
+    <section id="faq" class="landing-section faq-section">
+      <div class="section-heading">
+        <p class="landing-kicker"><i></i> 常见问题</p>
+        <h2>开始前，你可能还想知道</h2>
+      </div>
+      <details v-for="item in faqs" :key="item.question">
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+      </details>
+    </section>
+
     <section class="final-cta landing-section">
       <p class="landing-kicker"><i></i> 少一点重复，多一点选择</p>
       <h2>准备好更认真地找下一份工作了吗？</h2>
@@ -204,17 +245,18 @@
     <footer class="landing-footer">
       <a class="landing-brand footer-brand" href="#top"><span>J</span><strong>Job Search Assistant</strong></a>
       <p>更懂你的本地 AI 求职助手</p>
-      <div><a href="#features">功能</a><a href="#workflow">流程</a><a href="#privacy">隐私</a><a href="https://github.com/a764506248/Job-Search-Assistant" target="_blank" rel="noreferrer">GitHub</a><button @click="enterProduct">{{ entryLabel }}</button></div>
+      <div><a href="#features">功能</a><a href="#guide">指南</a><a href="#faq">常见问题</a><a href="#privacy">隐私</a><a href="https://github.com/a764506248/Job-Search-Assistant" target="_blank" rel="noreferrer">GitHub</a><button @click="enterProduct">{{ entryLabel }}</button></div>
     </footer>
   </main>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const isSignedIn = computed(() => Boolean(localStorage.getItem('jsa_access_token')))
+const isSignedIn = computed(() => typeof window !== 'undefined' && Boolean(localStorage.getItem('jsa_access_token')))
 const entryLabel = computed(() => isSignedIn.value ? '进入控制台' : '登录使用')
 
 function enterProduct() {
@@ -236,10 +278,44 @@ const steps = [
   { symbol: '✦', title: '配置 AI 模型', description: '选择你自己的模型服务，用于简历与职位分析。', note: '支持主模型与兜底模型' },
   { symbol: '▶', title: '设置自动投递', description: '核对筛选条件和投递计划，再决定何时启动任务。', note: '无需手动添加测试职位' },
 ]
+
+const faqs = [
+  { question: 'JSA 求职助手可以做什么？', answer: '它帮助你整理 BOSS 职位、解析简历、关联项目经历、分析岗位匹配度、生成个性化问候语，并在授权的筛选条件和投递计划内执行任务。AI 分析是辅助判断，不保证面试或录用结果。' },
+  { question: '成功投递数和扫描职位数有什么区别？', answer: '成功投递数是希望完成的投递目标，最大扫描数是本次最多检查的职位数量。不匹配或重复的岗位可能被跳过，因此扫描到上限时，成功投递数也可能尚未达标。' },
+  { question: '每个岗位的问候语都会相同吗？', answer: '系统根据岗位 JD、你已确认的简历和项目经历准备沟通内容。发送前应核对相关经历与措辞；没有证据支撑的技能和履历不应写入问候语。' },
+  { question: '使用线上网站时，资料也只保存在我的电脑吗？', answer: '不是。使用线上服务时，资料会保存在该服务的服务器；自行部署时则保存在你配置的设备或服务器。调用模型分析时，相关内容会发送给你配置的模型服务商。请根据实际部署方式和服务商政策决定上传哪些资料。' },
+  { question: '个人使用是否免费？', answer: '项目采用 PolyForm Noncommercial 1.0.0 许可证，允许许可证范围内的个人学习及其他非商业用途。第三方模型 API、服务器与网络等费用由对应服务商计费，具体以各服务商规则为准。' },
+]
+
+const topics = [
+  { path: '/boss-auto-apply', eyebrow: 'BOSS AUTO APPLY', title: 'BOSS直聘自动投递', description: '了解职位采集、匹配判断、人工确认与计划执行的完整流程。' },
+  { path: '/auto-resume-tool', eyebrow: 'AUTO APPLY TOOL', title: '自动投简历工具', description: '看看自动化适合解决什么问题，以及使用前应设置哪些边界。' },
+  { path: '/resume-job-match', eyebrow: 'AI JOB MATCHING', title: '简历职位匹配', description: '了解系统如何结合硬性条件、技能和项目经历分析岗位。' },
+  { path: '/self-hosted', eyebrow: 'SELF HOSTED', title: '可自行部署的开源求职助手', description: '查看数据存放、模型服务、许可证与自行部署方式。' },
+]
 </script>
 
 <style scoped>
 .landing-page { --landing-green: #0d674f; --landing-dark: #0c211b; --landing-mint: #dff5ea; --landing-line: #dfeae5; min-height: 100vh; padding: 0; overflow: hidden; background: #fbfdfb; color: #13211c; }
+.guide-section { padding-block: 90px 45px; }
+.guide-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.guide-steps li { padding: 28px; border: 1px solid var(--landing-line); border-radius: 16px; background: #fff; }
+.guide-steps h3 { margin: 0 0 12px; font-size: 19px; }
+.guide-steps p, .faq-section details p { margin: 0; color: #637169; line-height: 1.9; font-size: 14px; }
+.faq-section { padding-block: 45px 35px; }
+.faq-section details { padding: 22px 0; border-bottom: 1px solid var(--landing-line); }
+.faq-section summary { color: var(--landing-dark); cursor: pointer; font-size: 17px; font-weight: 650; line-height: 1.6; }
+.faq-section details p { max-width: 900px; margin-top: 15px; }
+.topic-section { padding-block: 55px 35px; }
+.topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.topic-grid a { display: block; padding: 26px; border: 1px solid var(--landing-line); border-radius: 16px; background: #fff; color: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.topic-grid a:hover { transform: translateY(-2px); border-color: #9acbb9; box-shadow: 0 14px 35px rgba(12, 33, 27, .08); }
+.topic-grid small { color: var(--landing-green); font-size: 11px; font-weight: 750; letter-spacing: .1em; }
+.topic-grid h3 { margin: 10px 0 8px; font-size: 20px; }
+.topic-grid p { margin: 0 0 18px; color: #637169; line-height: 1.8; }
+.topic-grid span { color: var(--landing-green); font-weight: 700; }
+@media (max-width: 760px) { .guide-steps { grid-template-columns: 1fr; } .guide-section { padding-top: 65px; } }
+@media (max-width: 760px) { .topic-grid { grid-template-columns: 1fr; } }
 .landing-page button, .landing-page a { -webkit-tap-highlight-color: transparent; }
 .landing-section { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .landing-nav { position: relative; z-index: 20; width: min(1240px, calc(100% - 48px)); height: 78px; margin: 0 auto; display: flex; align-items: center; gap: 44px; }

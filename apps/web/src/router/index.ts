@@ -1,10 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { api } from '../services/api'
+import { updatePageSeo } from '../seo'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', name: 'home', component: () => import('../views/landing/LandingView.vue'), meta: { title: 'AI 求职助手', public: true } },
+    { path: '/', name: 'home', component: () => import('../views/landing/LandingView.vue'), meta: { title: 'AI 求职助手', public: true, indexable: true } },
+    { path: '/boss-auto-apply', name: 'boss-auto-apply', component: () => import('../views/landing/KeywordLandingView.vue'), meta: { title: 'BOSS直聘自动投递工具', public: true, indexable: true } },
+    { path: '/auto-resume-tool', name: 'auto-resume-tool', component: () => import('../views/landing/KeywordLandingView.vue'), meta: { title: '自动投简历工具', public: true, indexable: true } },
+    { path: '/resume-job-match', name: 'resume-job-match', component: () => import('../views/landing/KeywordLandingView.vue'), meta: { title: '简历职位匹配工具', public: true, indexable: true } },
+    { path: '/self-hosted', name: 'self-hosted', component: () => import('../views/landing/KeywordLandingView.vue'), meta: { title: '开源求职助手', public: true, indexable: true } },
     { path: '/login', name: 'login', component: () => import('../views/auth/LoginView.vue'), meta: { title: '登录', public: true } },
     { path: '/register', name: 'register', component: () => import('../views/auth/RegisterView.vue'), meta: { title: '注册', public: true } },
     { path: '/overview', name: 'overview', component: () => import('../views/dashboard/OverviewView.vue'), meta: { title: '工作台' } },
@@ -21,7 +26,7 @@ const router = createRouter({
     { path: '/rules', name: 'rules', component: () => import('../views/library/RulesView.vue'), meta: { title: '匹配规则' } },
     { path: '/models', name: 'models', component: () => import('../views/library/ModelsView.vue'), meta: { title: '模型配置' } },
     { path: '/admin/users', name: 'admin-users', component: () => import('../views/admin/AdminUsersView.vue'), meta: { title: '用户管理', adminOnly: true } },
-    { path: '/:pathMatch(.*)*', redirect: '/automation' },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/landing/NotFoundView.vue'), meta: { title: '页面不存在', public: true } },
   ],
   scrollBehavior: () => ({ top: 0 }),
 })
@@ -39,9 +44,7 @@ router.beforeEach(async (to) => {
 })
 
 router.afterEach((route) => {
-  document.title = route.name === 'home'
-    ? 'Job Search Assistant · 更懂你的 AI 求职助手'
-    : `${String(route.meta.title || '自动投递')} · Job Search Assistant`
+  updatePageSeo(route.path, route.meta.indexable === true, String(route.meta.title || '登录使用'))
 })
 
 export default router

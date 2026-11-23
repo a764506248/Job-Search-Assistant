@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /v1/
+Disallow: /docs
+Disallow: /redoc
+Disallow: /openapi.json
+
+Sitemap: https://jsazhushou.cn/sitemap.xml

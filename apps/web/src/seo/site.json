@@ -1,0 +1,102 @@
+{
+  "url": "https://jsazhushou.cn/",
+  "title": "BOSS直聘自动投递工具｜AI 职位匹配与求职助手 - JSA",
+  "meta": [
+    {
+      "name": "description",
+      "content": "JSA 是可自行部署的 AI 求职助手，支持 BOSS 职位采集、简历与 JD 匹配、个性化问候语、人工确认和按计划自动投递。个人非商业使用免费。"
+    },
+    {
+      "name": "robots",
+      "content": "index, follow"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "property": "og:locale",
+      "content": "zh_CN"
+    },
+    {
+      "property": "og:site_name",
+      "content": "Job Search Assistant · JSA 求职助手"
+    },
+    {
+      "property": "og:title",
+      "content": "BOSS直聘自动投递工具｜AI 职位匹配与求职助手 - JSA"
+    },
+    {
+      "property": "og:description",
+      "content": "采集 BOSS 职位，分析简历与 JD 匹配度，生成个性化问候语，经你确认后按计划自动投递。"
+    },
+    {
+      "property": "og:url",
+      "content": "https://jsazhushou.cn/"
+    },
+    {
+      "property": "og:image",
+      "content": "https://jsazhushou.cn/og-image.png"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "JSA 求职助手：职位采集、简历匹配、个性化问候语与自动投递"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:title",
+      "content": "BOSS直聘自动投递工具｜AI 求职助手 - JSA"
+    },
+    {
+      "name": "twitter:description",
+      "content": "BOSS 职位采集、简历与 JD 匹配、个性化问候语、人工确认和按计划自动投递。"
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://jsazhushou.cn/og-image.png"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://jsazhushou.cn/#website",
+        "url": "https://jsazhushou.cn/",
+        "name": "Job Search Assistant",
+        "alternateName": "JSA 求职助手",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://jsazhushou.cn/#application",
+        "name": "Job Search Assistant",
+        "url": "https://jsazhushou.cn/",
+        "description": "采集职位、匹配简历和项目经历、生成个性化问候语，并按筛选条件与投递计划执行自动投递的 AI 求职助手。",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "zh-CN",
+        "image": "https://jsazhushou.cn/og-image.png",
+        "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+        "featureList": [
+          "职位采集",
+          "简历与项目经历匹配",
+          "个性化问候语",
+          "投递计划与进度记录"
+        ],
+        "softwareHelp": "https://jsazhushou.cn/#guide"
+      }
+    ]
+  }
+}
