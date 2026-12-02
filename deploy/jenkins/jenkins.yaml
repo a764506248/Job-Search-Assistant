@@ -1,0 +1,70 @@
+jenkins:
+  systemMessage: "Job Search Assistant 本地发布控制台"
+  numExecutors: 0
+  mode: EXCLUSIVE
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${trim:${readFile:/run/jsa-secrets/admin-password}}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: local-builder
+        remoteFS: /home/jenkins/agent
+        numExecutors: 1
+        labelString: jsa-builder
+        launcher:
+          ssh:
+            host: agent
+            port: 22
+            credentialsId: local-builder-ssh
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "${trim:${readFile:/run/jsa-secrets/agent-host-key}}"
+        nodeProperties:
+          - envVars:
+              env:
+                - key: DOCKER_HOST
+                  value: tcp://docker:2376
+                - key: DOCKER_TLS_VERIFY
+                  value: "1"
+                - key: DOCKER_CERT_PATH
+                  value: /certs/client
+                - key: DOCKER_HUB_PREFIX
+                  value: "${DOCKER_HUB_PREFIX}"
+unclassified:
+  location:
+    url: http://127.0.0.1:18080/
+jobs:
+  - script: |
+      pipelineJob('job-search-assistant-release') {
+        displayName('Job Search Assistant 发布')
+        description('选择 GitHub 分支和发布范围：all=全部，web=前端，backend=后端（含执行器）。ACTION 选择 deploy 才会发布到 https://jsazhushou.cn；check 只检查与构建，rollback 回滚上次成功版本。发布前会先检查凭据是否齐全。')
+        parameters {
+          gitParameter {
+            name('BRANCH')
+            description('选择要发布的 GitHub 分支，无需选择 Commit')
+            type('PT_BRANCH')
+            branch('')
+            tagFilter('*')
+            branchFilter('origin/(.*)')
+            defaultValue('main')
+            selectedValue('DEFAULT')
+            sortMode('ASCENDING_SMART')
+            quickFilterEnabled(true)
+            useRepository('https://github.com/a764506248/Job-Search-Assistant.git')
+          }
+          choiceParam('COMPONENT', ['all', 'web', 'backend'], '全部 / 仅前端 / 仅后端（含执行器）')
+          choiceParam('ACTION', ['check', 'deploy', 'rollback'], '仅验证 / 发布线上 / 回滚上一次成功版本')
+        }
+        definition {
+          cps {
+            script(new File('/opt/jsa-ci/Jenkinsfile').text)
+            sandbox()
+          }
+        }
+      }

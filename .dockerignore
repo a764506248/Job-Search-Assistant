@@ -41,6 +41,9 @@ tmp
 *.pid
 
 # Local secrets; keep distributable examples
+.runtime
+**/.runtime
+deploy/jenkins
 .env
 .env.*
 !.env.example

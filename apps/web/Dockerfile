@@ -1,8 +1,5 @@
 FROM node:22-alpine AS build
 
-ARG VITE_APP_VERSION=dev
-ENV VITE_APP_VERSION=${VITE_APP_VERSION}
-
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/package.json
@@ -11,6 +8,8 @@ COPY packages/contracts/package.json packages/contracts/package.json
 RUN npm ci --workspace @job-search-assistant/web --include-workspace-root
 
 COPY apps/web apps/web
+ARG VITE_APP_VERSION=dev
+ENV VITE_APP_VERSION=${VITE_APP_VERSION}
 RUN npm run build:web
 
 FROM nginx:1.27-alpine

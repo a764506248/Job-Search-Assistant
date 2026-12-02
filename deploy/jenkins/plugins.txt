@@ -1,0 +1,10 @@
+configuration-as-code
+job-dsl
+workflow-aggregator
+pipeline-stage-view
+git
+git-parameter
+credentials-binding
+ssh-slaves
+pipeline-utility-steps
+timestamper

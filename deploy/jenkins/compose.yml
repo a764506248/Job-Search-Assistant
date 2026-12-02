@@ -1,0 +1,82 @@
+name: jsa-jenkins
+services:
+  controller:
+    build:
+      context: .
+      args:
+        DOCKER_HUB_PREFIX: ${DOCKER_HUB_PREFIX:-dockerproxy.net}
+        JENKINS_UC_DOWNLOAD_URL: ${JENKINS_UC_DOWNLOAD_URL:-https://mirrors.huaweicloud.com/jenkins/plugins}
+      secrets:
+        - jenkins-java-options
+    image: jsa-jenkins-controller:local
+    ports:
+      - "127.0.0.1:18080:8080"
+    environment:
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false -Xms256m -Xmx1024m
+      CASC_JENKINS_CONFIG: /var/jenkins_config/jenkins.yaml
+      DOCKER_HUB_PREFIX: ${DOCKER_HUB_PREFIX:-dockerproxy.net}
+    volumes:
+      - home:/var/jenkins_home
+      - ./jenkins.yaml:/var/jenkins_config/jenkins.yaml:ro
+      - ./init.groovy.d:/var/jenkins_home/init.groovy.d:ro
+      - ./.runtime/secrets:/run/jsa-secrets:ro
+      - ../../Jenkinsfile:/opt/jsa-ci/Jenkinsfile:ro
+      - ../../scripts/ci:/opt/jsa-ci/scripts:ro
+    restart: unless-stopped
+    depends_on:
+      agent:
+        condition: service_started
+  workspace-init:
+    build:
+      context: .
+      dockerfile: agent.Dockerfile
+      args:
+        DOCKER_HUB_PREFIX: ${DOCKER_HUB_PREFIX:-dockerproxy.net}
+    image: jsa-jenkins-agent:local
+    user: root
+    entrypoint: [sh, -c]
+    command: ["chown 1000:1000 /home/jenkins/agent"]
+    volumes:
+      - workspace:/home/jenkins/agent
+    restart: "no"
+  agent:
+    image: jsa-jenkins-agent:local
+    environment:
+      JENKINS_AGENT_SSH_PUBKEY: ${JENKINS_AGENT_SSH_PUBKEY:?run start.sh first}
+    volumes:
+      - workspace:/home/jenkins/agent
+      - docker-certs:/certs/client:ro
+      - agent-host-keys:/etc/ssh
+      - ../../scripts/ci:/opt/jsa-ci/scripts:ro
+    restart: unless-stopped
+    depends_on:
+      workspace-init:
+        condition: service_completed_successfully
+      docker:
+        condition: service_healthy
+  docker:
+    image: ${DOCKER_HUB_PREFIX:-dockerproxy.net}/library/docker:29-dind
+    command: ["--registry-mirror=${DOCKER_HUB_MIRROR:-https://dockerproxy.net}"]
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    volumes:
+      - docker-data:/var/lib/docker
+      - docker-certs:/certs/client
+      - workspace:/home/jenkins/agent
+    healthcheck:
+      test: [CMD, docker, info]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+volumes:
+  home:
+  workspace:
+  docker-data:
+  docker-certs:
+  agent-host-keys:
+secrets:
+  jenkins-java-options:
+    file: ./.runtime/jenkins-java-options
