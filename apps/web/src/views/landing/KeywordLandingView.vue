@@ -46,6 +46,8 @@
       </aside>
     </article>
 
+    <AdSlot />
+
     <footer>
       <RouterLink to="/">JSA 求职助手</RouterLink>
       <span>代码公开 · 支持自行部署 · 投递前保留人工确认</span>
@@ -57,6 +59,7 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { seoTopicPages, seoTopicPagesByPath } from '../../seo/pages'
+import AdSlot from '../../components/AdSlot.vue'
 
 const route = useRoute()
 const page = computed(() => seoTopicPagesByPath[route.path])

@@ -242,6 +242,8 @@
       <button class="primary-action" @click="enterProduct">{{ entryLabel }} <span>→</span></button>
     </section>
 
+    <AdSlot />
+
     <footer class="landing-footer">
       <a class="landing-brand footer-brand" href="#top"><span>J</span><strong>Job Search Assistant</strong></a>
       <p>更懂你的本地 AI 求职助手</p>
@@ -254,6 +256,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useRouter } from 'vue-router'
+import AdSlot from '../../components/AdSlot.vue'
 
 const router = useRouter()
 const isSignedIn = computed(() => typeof window !== 'undefined' && Boolean(localStorage.getItem('jsa_access_token')))
